@@ -1,24 +1,16 @@
-import logo from './logo.svg';
-import './App.css';
 
+import React, { Suspense } from 'react';
+//import Data  from './Data';
+const Data =React.lazy(()=>import("./Data"))
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+   <div>
+    <h1>Lazy Loading</h1>
+    <Suspense fallback="Please Wait data loading">
+    <Data />
+    </Suspense>
+    
+   </div>
   );
 }
 
